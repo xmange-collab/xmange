@@ -4,15 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>拾光画框 LoomFrame — 智能家庭电子相框 · 沉浸式艺术画廊</title>
-<meta name="description" content="拾光画框（LoomFrame）：智能家庭电子相框 · 沉浸式艺术画廊。可交互预览 6 种装裱、4 款外框、7 种胶片调色、48 款展示场景与 4 套深夜纯黑时钟主题。">
+<meta name="description" content="拾光画框（LoomFrame）：智能家庭电子相框 · 沉浸式艺术画廊。实景展示书桌 iPad 与客厅 Apple TV 4K 大屏，实机截图与动态视频实录，支持交互预览 6 种装裱、4 款外框、7 种胶片调色、48 款展示场景与 4 套深夜纯黑时钟主题。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   /*
-   * LoomFrame (拾光画框) v3 Interactive Edition
-   * Single-file static HTML + CSS + lightweight vanilla JS.
-   * Zero external images, zero JS libraries, deployable directly as xmange.com/index.html.
+   * LoomFrame (拾光画框) v4 Real-World & Live Capture Interactive Edition
+   * Lightweight static HTML + CSS + vanilla JS with real device captures & real-world scenes.
    */
 
   :root {
@@ -546,11 +545,15 @@
     transition: transform 0.45s var(--ease), padding 0.4s var(--ease), background 0.35s ease, box-shadow 0.4s ease;
   }
 
-  .mat-art { flex: 1; width: 100%; overflow: hidden; }
-  .mat-art svg { width: 100%; height: 100%; display: block; }
-  .mat-card:nth-child(1) .mat-art svg { animation: kenBurnsA 16s ease-in-out infinite; }
-  .mat-card:nth-child(2) .mat-art svg { animation: kenBurnsB 20s ease-in-out infinite; }
-  .mat-card:nth-child(3) .mat-art svg { animation: kenBurnsA 22s ease-in-out infinite reverse; }
+  .mat-art { flex: 1; width: 100%; overflow: hidden; background: #E9E2D4; }
+  .mat-art svg,
+  .mat-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .mat-card:nth-child(1) .mat-art svg,
+  .mat-card:nth-child(1) .mat-art img { animation: kenBurnsA 16s ease-in-out infinite; }
+  .mat-card:nth-child(2) .mat-art svg,
+  .mat-card:nth-child(2) .mat-art img { animation: kenBurnsB 20s ease-in-out infinite; }
+  .mat-card:nth-child(3) .mat-art svg,
+  .mat-card:nth-child(3) .mat-art img { animation: kenBurnsA 22s ease-in-out infinite reverse; }
 
   .mat-plaque {
     padding-top: 6px;
@@ -661,6 +664,381 @@
     text-align: center;
     margin-top: 10px;
   }
+
+  /* ── Real-World Lifestyle Showcase ── */
+  .rw-stack { display: grid; gap: 28px; }
+  .rw-card {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: box-shadow 0.3s var(--ease);
+  }
+  .rw-card:hover { box-shadow: 0 22px 48px -20px rgba(36, 31, 26, 0.16); }
+  .rw-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #1B1714;
+    overflow: hidden;
+  }
+  .rw-base {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+  }
+  .rw-screen-overlay {
+    position: absolute;
+    overflow: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--ease);
+    background: #120E0A;
+  }
+  .rw-screen-overlay.is-active {
+    opacity: 1;
+  }
+  .rw-screen-overlay img,
+  .rw-screen-overlay video {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .rw-screen-overlay.fit-cover img,
+  .rw-screen-overlay.fit-cover video { object-fit: cover; }
+  .rw-screen-overlay.fit-contain img,
+  .rw-screen-overlay.fit-contain video { object-fit: contain; }
+  .rw-glass-sheen {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 246, 224, 0.085) 0%, rgba(255, 248, 232, 0.02) 40%, rgba(255, 255, 255, 0) 76%);
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  /* Exact measured coordinates from composite_realworld.swift */
+  .rw-stage.ipad .rw-screen-overlay {
+    left: 33.8170%;
+    top: 34.4577%;
+    width: 32.4405%;
+    height: 41.0714%;
+    border-radius: 1.49% / 1.98%;
+  }
+  .rw-stage.appletv .rw-screen-overlay {
+    left: 33.1845%;
+    top: 22.6190%;
+    width: 33.4821%;
+    height: 33.9947%;
+    border-radius: 0.35%;
+  }
+  .rw-badge-float {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(24, 20, 17, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #F6EFE2;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    border: 1px solid rgba(255, 245, 225, 0.16);
+  }
+  .rw-zoom-btn {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(24, 20, 17, 0.72);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #F6EFE2;
+    font-size: 12px;
+    border: 1px solid rgba(255, 245, 225, 0.18);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .rw-zoom-btn:hover { background: rgba(134, 67, 39, 0.88); border-color: rgba(255, 232, 205, 0.35); }
+  .rw-body {
+    padding: 20px 24px 22px;
+    display: grid;
+    gap: 14px;
+  }
+  .rw-header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 20px;
+  }
+  .rw-title {
+    margin: 0 0 4px;
+    font-family: "Noto Serif SC", serif;
+    font-size: clamp(19px, 2.2vw, 23px);
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .rw-desc { margin: 0; font-size: 14px; color: var(--mute); line-height: 1.7; max-width: 680px; }
+  .rw-live-label {
+    font-size: 12px;
+    color: var(--accent-text);
+    background: #F5E7DF;
+    border: 1px solid #E3C2AF;
+    padding: 4px 11px;
+    border-radius: 999px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .rw-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 7px;
+    padding-top: 12px;
+    border-top: 1px solid var(--hair-soft);
+  }
+  .rw-sw-lbl {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-right: 4px;
+  }
+  .rw-btn {
+    border: 1px solid #E2D7C5;
+    background: #F7F2E9;
+    color: var(--ink2);
+    font-size: 12.5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    transition: all 0.2s var(--ease);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .rw-btn:hover { border-color: var(--accent); color: var(--accent-text); background: #FAF3EC; }
+  .rw-btn.active { background: var(--ink); border-color: var(--ink); color: #FAF6EE; box-shadow: 0 4px 12px rgba(36, 31, 26, 0.16); }
+  .rw-btn .dot-live {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #C96E4B;
+    display: inline-block;
+  }
+  .rw-btn.active .dot-live { background: #F0B27A; }
+
+  /* ── Real Simulator Screenshots & Video Gallery ── */
+  .showcase-subhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin: 28px 0 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--hair);
+  }
+  .showcase-subhead:first-of-type { margin-top: 0; }
+  .showcase-subhead h3 {
+    margin: 0;
+    font-family: "Noto Serif SC", serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .showcase-subhead span { font-size: 13px; color: var(--mute); }
+
+  .shot-grid, .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .shot-card, .video-card {
+    background: var(--surface);
+    border: 1px solid var(--hair);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease);
+    cursor: pointer;
+    text-align: left;
+    padding: 0;
+  }
+  .shot-card:hover, .video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px -14px rgba(36, 31, 26, 0.16);
+  }
+  .shot-frame, .video-wrap {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #141210;
+    overflow: hidden;
+  }
+  .shot-frame img, .video-wrap video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s var(--ease);
+  }
+  .shot-card:hover .shot-frame img { transform: scale(1.03); }
+  .media-chip {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(20, 17, 14, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #F6EFE2;
+    border: 1px solid rgba(255, 244, 224, 0.18);
+  }
+  .video-chip {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(20, 17, 14, 0.74);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: #F6EFE2;
+    border: 1px solid rgba(255, 244, 224, 0.2);
+  }
+  .shot-meta, .video-meta {
+    padding: 13px 16px 15px;
+  }
+  .shot-meta strong, .video-meta strong {
+    display: block;
+    font-family: "Noto Serif SC", serif;
+    font-size: 15.5px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 3px;
+  }
+  .shot-meta span, .video-meta span {
+    display: block;
+    font-size: 12.5px;
+    color: var(--mute);
+    line-height: 1.55;
+  }
+
+  /* Interactive previewable scene pills inside Module 01 */
+  .scene-pill.previewable {
+    cursor: pointer;
+    border-color: #CFB28C;
+    background: #FAF2E6;
+  }
+  .scene-pill.previewable:hover {
+    border-color: var(--accent);
+    background: #FFF9F0;
+    box-shadow: 0 3px 10px -4px rgba(134, 67, 39, 0.28);
+  }
+  .pill-play-tag {
+    font-size: 10.5px;
+    color: var(--accent-text);
+    background: rgba(179, 103, 71, 0.12);
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 2px;
+    font-weight: 600;
+  }
+
+  /* Real TV screenshot button in Night Clock */
+  .clock-real-row { margin-top: 16px; position: relative; z-index: 2; }
+  .clock-real-btn {
+    border: 1px solid #4A4035;
+    background: rgba(255, 246, 232, 0.06);
+    color: #E6DAC5;
+    font-size: 12.5px;
+    padding: 6px 15px;
+    border-radius: 999px;
+    transition: all 0.2s var(--ease);
+  }
+  .clock-real-btn:hover { background: rgba(224, 99, 81, 0.18); border-color: #E06351; color: #FFF3ED; }
+
+  /* Lightbox Modal */
+  .lb-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(14, 12, 10, 0.9);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(16px, 4vw, 40px);
+  }
+  .lb-backdrop.open { display: flex; }
+  .lb-panel {
+    position: relative;
+    max-width: 1080px;
+    width: 100%;
+    max-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: center;
+  }
+  .lb-media-box {
+    width: 100%;
+    max-height: calc(92vh - 76px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0B0A08;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 240, 220, 0.14);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+  }
+  .lb-media-box img,
+  .lb-media-box video {
+    max-width: 100%;
+    max-height: calc(92vh - 78px);
+    width: auto;
+    height: auto;
+    display: block;
+  }
+  .lb-caption {
+    color: #EFE6D7;
+    font-size: 14px;
+    text-align: center;
+    line-height: 1.5;
+  }
+  .lb-close {
+    position: absolute;
+    right: -4px;
+    top: -42px;
+    background: rgba(255, 248, 236, 0.12);
+    border: 1px solid rgba(255, 248, 236, 0.24);
+    color: #FAF3E6;
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 13px;
+  }
+  .lb-close:hover { background: rgba(179, 103, 71, 0.72); }
 
   /* ── Module 01: Interactive Scene Tabs ── */
   .tab-bar {
@@ -937,6 +1315,7 @@
     .night-care-grid { grid-template-columns: repeat(2, 1fr); }
     .dual-screen-box { grid-template-columns: 1fr; }
     .film-grid { grid-template-columns: repeat(4, 1fr); }
+    .shot-grid, .video-grid { grid-template-columns: repeat(2, 1fr); }
   }
 
   @media screen and (max-width: 680px) {
@@ -950,6 +1329,11 @@
     .film-grid { grid-template-columns: repeat(2, 1fr); }
     .noise-grid { grid-template-columns: repeat(2, 1fr); }
     .night-care-grid { grid-template-columns: 1fr; }
+    .shot-grid, .video-grid { grid-template-columns: 1fr; }
+    .rw-body { padding: 16px 16px 18px; }
+    .rw-badge-float, .rw-zoom-btn { top: 10px; padding: 4px 10px; font-size: 11px; }
+    .rw-badge-float { left: 10px; }
+    .rw-zoom-btn { right: 10px; }
     .footer-right { text-align: left; }
   }
 
@@ -981,6 +1365,8 @@
         <span class="brand-en">LoomFrame</span>
       </a>
       <nav class="nav-links" aria-label="模块导航">
+        <a href="#realworld">实景上墙</a>
+        <a href="#showcase">实机实录</a>
         <a href="#scenes">48 款场景</a>
         <a href="#visual">画质装裱</a>
         <a href="#albums">智能筛选</a>
@@ -1041,68 +1427,23 @@
                 <div class="triptych film-orig" id="heroTriptych">
                   <div class="mat-card">
                     <div class="mat-art">
-                      <svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#EBDCC4"/>
-                            <stop offset="55%" stop-color="#E0B489"/>
-                            <stop offset="100%" stop-color="#C88760"/>
-                          </linearGradient>
-                          <linearGradient id="h-sea" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#7B8C8D"/>
-                            <stop offset="100%" stop-color="#4A5B5E"/>
-                          </linearGradient>
-                        </defs>
-                        <rect width="320" height="240" fill="url(#h-sky)"/>
-                        <circle cx="222" cy="108" r="32" fill="#FFF3DC" opacity="0.88"/>
-                        <path d="M0 150 Q80 132 165 146 T320 138 L320 240 L0 240 Z" fill="url(#h-sea)"/>
-                        <ellipse cx="222" cy="164" rx="40" ry="3.5" fill="#F8E2BA" opacity="0.58"/>
-                        <path d="M0 198 Q95 182 190 206 T320 192 L320 240 L0 240 Z" fill="#3B4547" opacity="0.72"/>
-                      </svg>
+                      <img src="assets/photos/hero-retriever.jpg" alt="阳光午后客厅里的金毛犬">
                     </div>
-                    <div class="mat-plaque"><span>暮色海面</span><i class="gold-dot" aria-hidden="true"></i></div>
+                    <div class="mat-plaque"><span>阳光午后 · 家庭时光</span><i class="gold-dot" aria-hidden="true"></i></div>
                   </div>
 
                   <div class="mat-card">
                     <div class="mat-art">
-                      <svg viewBox="0 0 240 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="h-mist" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0%" stop-color="#ECE7DC"/>
-                            <stop offset="100%" stop-color="#CFC6B6"/>
-                          </linearGradient>
-                        </defs>
-                        <rect width="240" height="240" fill="url(#h-mist)"/>
-                        <circle cx="72" cy="64" r="22" fill="#F9F4E8" opacity="0.9"/>
-                        <path d="M0 136 Q58 88 135 118 T240 102 L240 240 L0 240 Z" fill="#8C978A" opacity="0.55"/>
-                        <path d="M0 166 Q88 118 164 154 T240 134 L240 240 L0 240 Z" fill="#637162" opacity="0.78"/>
-                        <path d="M0 200 Q70 168 145 192 T240 176 L240 240 L0 240 Z" fill="#3D4A3D" opacity="0.88"/>
-                      </svg>
+                      <img src="assets/photos/hero-alpine.jpg" alt="阿尔卑斯雪山湖泊木栈道">
                     </div>
-                    <div class="mat-plaque"><span>宋代水墨卷</span><i class="gold-dot" aria-hidden="true"></i></div>
+                    <div class="mat-plaque"><span>阿尔卑斯雪湖</span><i class="gold-dot" aria-hidden="true"></i></div>
                   </div>
 
                   <div class="mat-card">
                     <div class="mat-art">
-                      <svg viewBox="0 0 200 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                        <defs>
-                          <linearGradient id="h-wall" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0%" stop-color="#F2E7D5"/>
-                            <stop offset="100%" stop-color="#DFCCB0"/>
-                          </linearGradient>
-                        </defs>
-                        <rect width="200" height="240" fill="url(#h-wall)"/>
-                        <polygon points="34,30 168,22 168,196 34,210" fill="#FAF2E4" opacity="0.72"/>
-                        <polygon points="62,56 110,52 110,122 62,128" fill="#C9A27C" opacity="0.34"/>
-                        <polygon points="120,50 156,48 156,118 120,122" fill="#C9A27C" opacity="0.28"/>
-                        <circle cx="96" cy="196" r="20" fill="#9E6245" opacity="0.86"/>
-                        <path d="M96 176 Q86 142 70 132 M96 176 Q106 138 124 128 M96 176 Q96 146 98 122" stroke="#5E7059" stroke-width="3" fill="none" stroke-linecap="round"/>
-                        <ellipse cx="68" cy="130" rx="8" ry="4.5" transform="rotate(-28 68 130)" fill="#6D8067"/>
-                        <ellipse cx="126" cy="126" rx="9" ry="4.5" transform="rotate(24 126 126)" fill="#6D8067"/>
-                        <ellipse cx="99" cy="120" rx="7" ry="4.5" transform="rotate(-8 99 120)" fill="#586A53"/>
-                      </svg>
+                      <img src="assets/photos/hero-cafe.jpg" alt="晨光窗边的拿铁与牛角包">
                     </div>
-                    <div class="mat-plaque"><span>斑驳树影</span><i class="gold-dot" aria-hidden="true"></i></div>
+                    <div class="mat-plaque"><span>晨光咖啡馆</span><i class="gold-dot" aria-hidden="true"></i></div>
                   </div>
                 </div>
 
@@ -1152,7 +1493,219 @@
               </div>
             </div>
           </div>
-          <p class="studio-hint">纯 CSS 与内联 SVG 实时模拟，零外部图片 · 支持手机、iPad 与外接 4K 电视双屏</p>
+          <p class="studio-hint">实景照片实时模拟 6 种装裱 × 4 款外框 × 7 种胶片调色 · 下滑查看真实居家实景与 iPad Pro 实机录屏</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW Section: Real-World Lifestyle Scenes (iPad Desk + Apple TV Living Room) -->
+    <section id="realworld" class="band-soft">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-kicker"><span class="sec-idx">LIVE</span> Real-World Living Spaces</div>
+          <h2 class="sec-title">真实居家实景：书桌 iPad 与客厅 Apple TV 大屏</h2>
+          <p class="sec-desc">把实机运行画面原汁原味摆进温暖的日光餐边柜与傍晚客厅墙面。点击照片下方的场景按钮，即可在 iPad 与 65″ OLED 电视上实时切换不同静态装裱与动态视频。</p>
+        </div>
+
+        <div class="rw-stack">
+          <!-- Real-world Card 1: iPad Pro on Walnut Desk -->
+          <article class="rw-card">
+            <div class="rw-stage ipad" id="rwIpadStage">
+              <img class="rw-base" src="assets/realworld/ipad-desk-scene.jpg" alt="阳光书桌上的 iPad Pro 13 英寸运行拾光画框经典胡桃卡纸模式" loading="eager">
+              <div class="rw-screen-overlay fit-cover" id="rwIpadOverlay">
+                <div class="rw-glass-sheen" aria-hidden="true"></div>
+              </div>
+              <span class="rw-badge-float">iPad Pro 13″ · 桌面画框实景</span>
+              <button type="button" class="rw-zoom-btn" data-lightbox-type="image" data-lightbox-src="assets/realworld/ipad-desk-scene.jpg" data-lightbox-caption="iPad Pro 13″ 桌面实景 · 胡桃实木框与美术馆卡纸，自然日光与室内色温融为一体">放大实景</button>
+            </div>
+            <div class="rw-body">
+              <div class="rw-header-row">
+                <div>
+                  <h3 class="rw-title">书桌 / 餐边柜 · 让闲置 iPad 重获新生</h3>
+                  <p class="rw-desc">搭配胡桃木桌面支架与 Ambient True Tone 环境色温护眼，午后暖阳洒落时是一幅温润的实体装裱画框，入夜自动切换为 StandBy 护眼暖红纯黑时钟。</p>
+                </div>
+                <span class="rw-live-label" id="rwIpadLabel">当前：经典胡桃卡纸（实景合成）</span>
+              </div>
+              <div class="rw-switcher" data-target="ipad" aria-label="切换桌面 iPad 显示场景">
+                <span class="rw-sw-lbl">实时切换画面：</span>
+                <button type="button" class="rw-btn active" data-mode="base" data-label="经典胡桃卡纸（实景合成）">经典胡桃卡纸</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/02-lacquer-folding-screen.jpg" data-fit="cover" data-bg="#1A140E" data-label="东方螺钿金箔折屏">东方螺钿折屏</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/03-magic-daily-paper.jpg" data-fit="cover" data-bg="#221912" data-label="魔法家庭日报">魔法家庭日报</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/04-four-seasons-window.jpg" data-fit="cover" data-bg="#182124" data-label="四季之窗">四季之窗</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/05-living-room-photo-wall.jpg" data-fit="cover" data-bg="#181614" data-label="客厅照片墙">客厅照片墙</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/06-midnight-clock-night-red.jpg" data-fit="cover" data-bg="#000000" data-label="深夜纯黑时钟 · 暖红">深夜护眼时钟</button>
+                <button type="button" class="rw-btn" data-mode="video" data-src="assets/videos/video-06-campfire-tent-night.mp4" data-fit="cover" data-bg="#070B14" data-label="篝火露营夜 · 动态视频"><i class="dot-live" aria-hidden="true"></i>篝火露营夜</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Real-world Card 2: Apple TV 4K + 65" OLED TV in Living Room -->
+          <article class="rw-card">
+            <div class="rw-stage appletv" id="rwTvStage">
+              <img class="rw-base" src="assets/realworld/apple-tv-livingroom-scene.jpg" alt="傍晚客厅 65 英寸 OLED 电视连接 Apple TV 4K 播放东方螺钿金箔折屏" loading="eager">
+              <div class="rw-screen-overlay fit-contain" id="rwTvOverlay">
+                <div class="rw-glass-sheen" aria-hidden="true"></div>
+              </div>
+              <span class="rw-badge-float">Apple TV 4K · 65″ OLED 客厅实景</span>
+              <button type="button" class="rw-zoom-btn" data-lightbox-type="image" data-lightbox-src="assets/realworld/apple-tv-livingroom-scene.jpg" data-lightbox-caption="客厅 Apple TV 4K 实景 · 65″ OLED 纯净大屏显示东方螺钿金箔折屏，下方电视柜配备 Apple TV 与 Siri 遥控器，沙发 iPhone 可隔空控场">放大实景</button>
+            </div>
+            <div class="rw-body">
+              <div class="rw-header-row">
+                <div>
+                  <h3 class="rw-title">客厅大屏 · Apple TV 4K 纯净画廊模式</h3>
+                  <p class="rw-desc">通过 Apple TV / AirPlay 或 HDMI 连接客厅 4K OLED 电视，大屏呈现零按钮打扰的宋式折屏、写真墙与 60fps 动态场景，茶几上的 iPhone 随手化身沙发遥控器。</p>
+                </div>
+                <span class="rw-live-label" id="rwTvLabel">当前：东方螺钿折屏（实景合成）</span>
+              </div>
+              <div class="rw-switcher" data-target="appletv" aria-label="切换客厅 Apple TV 显示场景">
+                <span class="rw-sw-lbl">实时切换画面：</span>
+                <button type="button" class="rw-btn active" data-mode="base" data-label="东方螺钿折屏（实景合成）">东方螺钿折屏</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/05-living-room-photo-wall.jpg" data-fit="cover" data-bg="#12100E" data-label="客厅照片墙 · 7 格画墙">客厅照片墙</button>
+                <button type="button" class="rw-btn" data-mode="image" data-src="assets/scenes/04-four-seasons-window.jpg" data-fit="cover" data-bg="#182124" data-label="四季之窗 · 雪山镜湖">四季之窗</button>
+                <button type="button" class="rw-btn" data-mode="video" data-src="assets/videos/video-01-ferris-wheel-night.mp4" data-fit="contain" data-bg="#070B14" data-label="夜幕摩天轮 · 动态视频"><i class="dot-live" aria-hidden="true"></i>夜幕摩天轮</button>
+                <button type="button" class="rw-btn" data-mode="video" data-src="assets/videos/video-05-koi-pond-reflection.mp4" data-fit="contain" data-bg="#061414" data-label="锦鲤镜湖 · 动态视频"><i class="dot-live" aria-hidden="true"></i>锦鲤镜湖</button>
+                <button type="button" class="rw-btn" data-mode="video" data-src="assets/videos/video-03-glass-prism-3d.mp4" data-fit="contain" data-bg="#060509" data-label="真 3D 水晶魔方 · 动态视频"><i class="dot-live" aria-hidden="true"></i>真 3D 水晶魔方</button>
+                <button type="button" class="rw-btn" data-mode="video" data-src="assets/videos/video-02-floating-galaxy.mp4" data-fit="cover" data-bg="#0B0F18" data-label="漂浮记忆星河 · 动态视频"><i class="dot-live" aria-hidden="true"></i>漂浮记忆星河</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW Section: Real Simulator Screenshots & Video Captures -->
+    <section id="showcase">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <div class="sec-kicker"><span class="sec-idx">DEMO</span> iPad Pro 13″ Live Captures</div>
+          <h2 class="sec-title">实机运行画面：6 大静态装裱 × 6 段动态场景视频</h2>
+          <p class="sec-desc">以下全部素材均直接录制截取自 iPad Pro 13″（M4）真实运行的拾光画框 App。点击任意截屏或视频即可全屏高清查看。</p>
+        </div>
+
+        <div class="showcase-subhead">
+          <h3>静态装裱与经典场景实机截屏</h3>
+          <span>点击卡片放大查看原图</span>
+        </div>
+        <div class="shot-grid">
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/01-classic-walnut-mat.jpg" data-lightbox-caption="经典单图 · 胡桃实木框 + 美术馆卡纸 + 铜版展签">
+            <div class="shot-frame">
+              <img src="assets/scenes/01-classic-walnut-mat.jpg" alt="经典单图 胡桃木框与美术馆卡纸实机截图" loading="lazy">
+              <span class="media-chip">耐看常驻</span>
+            </div>
+            <div class="shot-meta"><strong>经典单图 · 胡桃实木卡纸</strong><span>真实木纹框材、留白卡纸与底部日期展签，温润百搭。</span></div>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/02-lacquer-folding-screen.jpg" data-lightbox-caption="东方螺钿金箔折屏 · 四扇宋式 3D 屏风展开效果">
+            <div class="shot-frame">
+              <img src="assets/scenes/02-lacquer-folding-screen.jpg" alt="东方螺钿金箔折屏实机截图" loading="lazy">
+              <span class="media-chip">东方与画廊</span>
+            </div>
+            <div class="shot-meta"><strong>东方螺钿金箔折屏</strong><span>四扇黑漆鎏金折屏并列展陈，尤其契合客厅 OLED 大屏。</span></div>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/03-magic-daily-paper.jpg" data-lightbox-caption="魔法家庭日报 · 复古报纸头版 + 读者来信脚注">
+            <div class="shot-frame">
+              <img src="assets/scenes/03-magic-daily-paper.jpg" alt="魔法家庭日报实机截图" loading="lazy">
+              <span class="media-chip">复古实体</span>
+            </div>
+            <div class="shot-meta"><strong>魔法家庭日报</strong><span>把今日生活照自动排成复古报纸头版，搭配温情短句。</span></div>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/04-four-seasons-window.jpg" data-lightbox-caption="四季之窗 · 随时间、季节与实时天气营造氛围光晕">
+            <div class="shot-frame">
+              <img src="assets/scenes/04-four-seasons-window.jpg" alt="四季之窗实机截图" loading="lazy">
+              <span class="media-chip">耐看常驻</span>
+            </div>
+            <div class="shot-meta"><strong>四季之窗</strong><span>根据当地时刻、季节与天气柔和叠加窗外光影氛围。</span></div>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/05-living-room-photo-wall.jpg" data-lightbox-caption="客厅照片墙 · 7 格智能焦点多图画墙">
+            <div class="shot-frame">
+              <img src="assets/scenes/05-living-room-photo-wall.jpg" alt="客厅照片墙实机截图" loading="lazy">
+              <span class="media-chip">多图画廊</span>
+            </div>
+            <div class="shot-meta"><strong>客厅照片墙</strong><span>横竖照片智能编排成 7 格画墙，一屏回顾多段家庭瞬间。</span></div>
+          </button>
+
+          <button type="button" class="shot-card" data-lightbox-type="image" data-lightbox-src="assets/scenes/06-midnight-clock-night-red.jpg" data-lightbox-caption="深夜纯黑时钟 · Apple StandBy 护眼暖红待机">
+            <div class="shot-frame">
+              <img src="assets/scenes/06-midnight-clock-night-red.jpg" alt="深夜纯黑时钟护眼暖红实机截图" loading="lazy">
+              <span class="media-chip">夜间护眼</span>
+            </div>
+            <div class="shot-meta"><strong>深夜纯黑时钟 · 护眼暖红</strong><span>纯黑背景配合微像素防烧屏位移，夜晚查时间不刺眼。</span></div>
+          </button>
+        </div>
+
+        <div class="showcase-subhead">
+          <h3>动态场景视频实录</h3>
+          <span>滑入视口自动静音循环播放 · 点击放大查看</span>
+        </div>
+        <div class="video-grid">
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-01-ferris-wheel-night.mp4" data-lightbox-poster="assets/videos/video-01-ferris-wheel-night-poster.jpg" data-lightbox-caption="夜幕摩天轮 · 缓慢旋转的星空回忆轿厢">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-01-ferris-wheel-night-poster.jpg">
+                <source src="assets/videos/video-01-ferris-wheel-night.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">空间奇幻</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>夜幕摩天轮</strong><span>金色光环缓缓转动，8 枚回忆相框随夜风轻摆。</span></div>
+          </button>
+
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-02-floating-galaxy.mp4" data-lightbox-poster="assets/videos/video-02-floating-galaxy-poster.jpg" data-lightbox-caption="漂浮记忆星河 · 多图纵深漂浮景深空间">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-02-floating-galaxy-poster.jpg">
+                <source src="assets/videos/video-02-floating-galaxy.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">多图画廊</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>漂浮记忆星河</strong><span>家庭相片如星辰卡片般沿景深空间缓缓滑过。</span></div>
+          </button>
+
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-03-glass-prism-3d.mp4" data-lightbox-poster="assets/videos/video-03-glass-prism-3d-poster.jpg" data-lightbox-caption="真 3D 水晶魔方 · SceneKit 双层折射与虹彩色散">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-03-glass-prism-3d-poster.jpg">
+                <source src="assets/videos/video-03-glass-prism-3d.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">真 3D</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>真 3D 水晶魔方</strong><span>曲面棱镜环绕折射与虹彩边缘流光，立体感十足。</span></div>
+          </button>
+
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-04-aurora-night.mp4" data-lightbox-poster="assets/videos/video-04-aurora-night-poster.jpg" data-lightbox-caption="极光星空 · 流光氛围与柔美落瓣光晕">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-04-aurora-night-poster.jpg">
+                <source src="assets/videos/video-04-aurora-night.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">耐看常驻</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>极光星空</strong><span>柔和流动的极光色带环抱主画面，夜色里格外安静。</span></div>
+          </button>
+
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-05-koi-pond-reflection.mp4" data-lightbox-poster="assets/videos/video-05-koi-pond-reflection-poster.jpg" data-lightbox-caption="锦鲤镜湖 · 圆窗相片与游弋红鲤涟漪">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-05-koi-pond-reflection-poster.jpg">
+                <source src="assets/videos/video-05-koi-pond-reflection.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">多图画廊</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>锦鲤镜湖</strong><span>圆形画框如睡莲浮于静湖，锦鲤悠游掠过倒影。</span></div>
+          </button>
+
+          <button type="button" class="video-card" data-lightbox-type="video" data-lightbox-src="assets/videos/video-06-campfire-tent-night.mp4" data-lightbox-poster="assets/videos/video-06-campfire-tent-night-poster.jpg" data-lightbox-caption="篝火露营夜 · 串灯拍立得与摇曳营火">
+            <div class="video-wrap">
+              <video class="auto-preview-video" muted loop playsinline preload="none" poster="assets/videos/video-06-campfire-tent-night-poster.jpg">
+                <source src="assets/videos/video-06-campfire-tent-night.mp4" type="video/mp4">
+              </video>
+              <span class="media-chip">空间奇幻</span>
+              <span class="video-chip">▶ 点击全屏</span>
+            </div>
+            <div class="video-meta"><strong>篝火露营夜</strong><span>拍立得挂满夜空串灯，下方营火火星轻轻升腾。</span></div>
+          </button>
         </div>
       </div>
     </section>
@@ -1180,10 +1733,10 @@
           <article class="sg-card" data-cat="daily">
             <div class="sg-head"><h3 class="sg-title">耐看常驻</h3><span class="sg-count">6 款</span></div>
             <div class="sg-tags">
-              <span class="scene-pill star"><strong>经典单图</strong><em>氛围填充 / 纯黑完整 / 全屏智能裁切</em></span>
+              <span class="scene-pill star previewable" data-lightbox-type="image" data-lightbox-src="assets/scenes/01-classic-walnut-mat.jpg" data-lightbox-caption="经典单图 · 胡桃实木框与美术馆卡纸"><strong>经典单图</strong><em>氛围填充 / 纯黑完整 / 全屏智能裁切</em><i class="pill-play-tag">看实机</i></span>
               <span class="scene-pill"><strong>斑驳树影</strong></span>
-              <span class="scene-pill"><strong>四季之窗</strong><em>时间 × 季节 × 实时天气</em></span>
-              <span class="scene-pill"><strong>极光星空</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="image" data-lightbox-src="assets/scenes/04-four-seasons-window.jpg" data-lightbox-caption="四季之窗 · 时间 × 季节 × 实时天气"><strong>四季之窗</strong><em>时间 × 季节 × 实时天气</em><i class="pill-play-tag">看实机</i></span>
+              <span class="scene-pill previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-04-aurora-night.mp4" data-lightbox-poster="assets/videos/video-04-aurora-night-poster.jpg" data-lightbox-caption="极光星空 · 动态视频实录"><strong>极光星空</strong><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill"><strong>壁炉夜灯</strong></span>
               <span class="scene-pill"><strong>软木钉板</strong></span>
             </div>
@@ -1192,7 +1745,7 @@
           <article class="sg-card" data-cat="oriental">
             <div class="sg-head"><h3 class="sg-title">东方与画廊</h3><span class="sg-count">7 款</span></div>
             <div class="sg-tags">
-              <span class="scene-pill star"><strong>东方螺钿金箔折屏</strong><em>四扇 3D 屏风</em></span>
+              <span class="scene-pill star previewable" data-lightbox-type="image" data-lightbox-src="assets/scenes/02-lacquer-folding-screen.jpg" data-lightbox-caption="东方螺钿金箔折屏 · 四扇 3D 屏风"><strong>东方螺钿金箔折屏</strong><em>四扇 3D 屏风</em><i class="pill-play-tag">看实机</i></span>
               <span class="scene-pill"><strong>宋代水墨卷</strong></span>
               <span class="scene-pill"><strong>梵高星月夜流场</strong></span>
               <span class="scene-pill"><strong>蒂芙尼彩绘玻璃花窗</strong></span>
@@ -1205,7 +1758,7 @@
           <article class="sg-card wide" data-cat="retro">
             <div class="sg-head"><h3 class="sg-title">复古实体</h3><span class="sg-count">12 款</span></div>
             <div class="sg-tags">
-              <span class="scene-pill"><strong>魔法家庭日报</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="image" data-lightbox-src="assets/scenes/03-magic-daily-paper.jpg" data-lightbox-caption="魔法家庭日报 · 复古报纸头版"><strong>魔法家庭日报</strong><i class="pill-play-tag">看实机</i></span>
               <span class="scene-pill"><strong>时光邮局明信片</strong></span>
               <span class="scene-pill"><strong>复古 CRT 电视</strong></span>
               <span class="scene-pill"><strong>时光列车车窗</strong></span>
@@ -1224,16 +1777,16 @@
             <div class="sg-head"><h3 class="sg-title">空间奇幻与互动</h3><span class="sg-count">13 款</span></div>
             <div class="sg-tags">
               <span class="scene-pill"><strong>裸眼 3D 窗</strong></span>
-              <span class="scene-pill"><strong>夜幕摩天轮</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-01-ferris-wheel-night.mp4" data-lightbox-poster="assets/videos/video-01-ferris-wheel-night-poster.jpg" data-lightbox-caption="夜幕摩天轮 · 动态视频实录"><strong>夜幕摩天轮</strong><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill star"><strong>玻璃水晶雪花球</strong><em>摇一摇下雪</em></span>
               <span class="scene-pill"><strong>八音盒旋转木马</strong></span>
-              <span class="scene-pill"><strong>篝火露营夜</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-06-campfire-tent-night.mp4" data-lightbox-poster="assets/videos/video-06-campfire-tent-night-poster.jpg" data-lightbox-caption="篝火露营夜 · 动态视频实录"><strong>篝火露营夜</strong><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill"><strong>时光沙漏</strong></span>
               <span class="scene-pill"><strong>天空之城热气球</strong></span>
               <span class="scene-pill"><strong>深海潜艇舷窗</strong></span>
               <span class="scene-pill"><strong>赛博霓虹雨夜</strong></span>
               <span class="scene-pill"><strong>空间站穹顶舷窗</strong></span>
-              <span class="scene-pill star"><strong>真 3D 水晶魔方</strong><em>SceneKit 双层折射 + 虹彩色散</em></span>
+              <span class="scene-pill star previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-03-glass-prism-3d.mp4" data-lightbox-poster="assets/videos/video-03-glass-prism-3d-poster.jpg" data-lightbox-caption="真 3D 水晶魔方 · SceneKit 双层折射与虹彩色散"><strong>真 3D 水晶魔方</strong><em>SceneKit 双层折射 + 虹彩色散</em><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill"><strong>真 3D 六面记忆魔方</strong></span>
               <span class="scene-pill"><strong>河灯祈愿夜</strong></span>
             </div>
@@ -1242,12 +1795,12 @@
           <article class="sg-card" data-cat="gallery">
             <div class="sg-head"><h3 class="sg-title">多图画廊</h3><span class="sg-count">7 款</span></div>
             <div class="sg-tags">
-              <span class="scene-pill"><strong>客厅照片墙</strong></span>
-              <span class="scene-pill"><strong>漂浮记忆星河</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="image" data-lightbox-src="assets/scenes/05-living-room-photo-wall.jpg" data-lightbox-caption="客厅照片墙 · 7 格智能焦点画墙"><strong>客厅照片墙</strong><i class="pill-play-tag">看实机</i></span>
+              <span class="scene-pill previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-02-floating-galaxy.mp4" data-lightbox-poster="assets/videos/video-02-floating-galaxy-poster.jpg" data-lightbox-caption="漂浮记忆星河 · 动态视频实录"><strong>漂浮记忆星河</strong><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill"><strong>2.5D 记忆长廊</strong></span>
               <span class="scene-pill"><strong>记忆星球</strong></span>
               <span class="scene-pill"><strong>重力相片雨</strong></span>
-              <span class="scene-pill"><strong>锦鲤镜湖</strong></span>
+              <span class="scene-pill previewable" data-lightbox-type="video" data-lightbox-src="assets/videos/video-05-koi-pond-reflection.mp4" data-lightbox-poster="assets/videos/video-05-koi-pond-reflection-poster.jpg" data-lightbox-caption="锦鲤镜湖 · 动态视频实录"><strong>锦鲤镜湖</strong><i class="pill-play-tag">▶ 视频</i></span>
               <span class="scene-pill star"><strong>照片织毯</strong><em>dHash 同页防重复</em></span>
             </div>
           </article>
@@ -1445,28 +1998,27 @@
           <div class="ds-visual">
             <div class="tv-mock">
               <div class="tv-screen">
-                <svg viewBox="0 0 260 146" style="width:100%;height:100%;display:block;" aria-hidden="true">
-                  <rect width="260" height="146" fill="#EBDAC2"/>
-                  <circle cx="192" cy="52" r="20" fill="#FFF3DC" opacity="0.86"/>
-                  <path d="M0 98 Q68 68 135 90 T260 80 L260 146 L0 146 Z" fill="#9E7C61"/>
-                  <path d="M0 118 Q84 96 168 116 T260 104 L260 146 L0 146 Z" fill="#5D4838"/>
-                </svg>
+                <img src="assets/scenes/02-lacquer-folding-screen-tv.jpg" alt="4K 电视上的东方螺钿金箔折屏" style="width:100%;height:100%;object-fit:cover;display:block;">
               </div>
               <div class="tv-stand"></div>
             </div>
             <div class="phone-remote" aria-hidden="true">
               <div class="phone-screen">
                 <div class="pr-bar" style="width:60%;"></div>
-                <div style="display:grid;gap:4px;"><div class="pr-bar" style="height:26px;background:#EFE6D7;"></div><div class="pr-bar" style="width:82%;"></div><div class="pr-bar" style="width:56%;"></div></div>
+                <div style="display:grid;gap:4px;">
+                  <img src="assets/scenes/02-lacquer-folding-screen.jpg" alt="" style="width:100%;height:28px;object-fit:cover;border-radius:3px;">
+                  <div class="pr-bar" style="width:82%;"></div>
+                  <div class="pr-bar" style="width:56%;"></div>
+                </div>
                 <div class="pr-btns"><i></i><i></i><i></i></div>
               </div>
             </div>
           </div>
           <div class="ds-copy">
-            <h3>外接 4K 电视双屏分显</h3>
-            <p>通过 AirPlay 或 HDMI 连接电视，大屏呈现纯净无打扰的 4K 画框画面，手中的 iPhone / iPad 自动化身精致的沙发遥控器。</p>
+            <h3>Apple TV / 外接 4K 电视双屏分显</h3>
+            <p>通过 Apple TV、AirPlay 或 HDMI 连接客厅电视，大屏呈现纯净无打扰的 4K 画框画面，手中的 iPhone / iPad 自动化身精致的沙发遥控器。</p>
             <div class="chip-row">
-              <span class="chip chip-accent">AirPlay / HDMI</span>
+              <span class="chip chip-accent">Apple TV / AirPlay / HDMI</span>
               <span class="chip">纯净大屏</span>
               <span class="chip">沙发遥控器</span>
             </div>
@@ -1502,6 +2054,9 @@
             <button type="button" class="sb-btn" data-theme="moon" data-name="极简月白"><i class="swatch-dot" style="background:#EFEBE4"></i>极简月白</button>
             <button type="button" class="sb-btn" data-theme="amber" data-name="暖烛琥珀"><i class="swatch-dot" style="background:#E2A958"></i>暖烛琥珀</button>
             <button type="button" class="sb-btn" data-theme="oled" data-name="OLED 极夜微光"><i class="swatch-dot" style="background:#7C776F"></i>OLED 极夜微光</button>
+          </div>
+          <div class="clock-real-row">
+            <button type="button" class="clock-real-btn" data-lightbox-type="image" data-lightbox-src="assets/scenes/06-midnight-clock-night-red.jpg" data-lightbox-caption="深夜纯黑时钟 · iPad Pro 护眼暖红（StandBy）实机截屏">查看 iPad 护眼暖红实机截屏</button>
           </div>
         </div>
 
@@ -1554,10 +2109,19 @@
       </div>
       <div class="footer-right">
         <div>状态：持续开发打磨中（In Development）</div>
-        <div>零外部依赖单文件交互版</div>
+        <div>实机画面与居家实景交互展示版 · 零外部框架依赖</div>
       </div>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lb-backdrop" id="mediaLightbox" role="dialog" aria-modal="true" aria-label="实机画面高清预览">
+    <div class="lb-panel">
+      <button type="button" class="lb-close" id="lbCloseBtn" aria-label="关闭预览">关闭 ✕</button>
+      <div class="lb-media-box" id="lbMediaBox"></div>
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+  </div>
 
 <script>
 (function () {
@@ -1659,6 +2223,153 @@
       }
       updateClock();
       setInterval(updateClock, 30000);
+
+      // 4. Real-World Lifestyle Live Screen Switchers (iPad Desk & Apple TV)
+      var rwSwitchers = document.querySelectorAll('.rw-switcher');
+      for (var s = 0; s < rwSwitchers.length; s++) {
+        (function (bar) {
+          var target = bar.getAttribute('data-target');
+          var overlay = document.getElementById(target === 'ipad' ? 'rwIpadOverlay' : 'rwTvOverlay');
+          var labelEl = document.getElementById(target === 'ipad' ? 'rwIpadLabel' : 'rwTvLabel');
+          if (!overlay) return;
+
+          bar.addEventListener('click', function (e) {
+            var btn = e.target && e.target.closest ? e.target.closest('.rw-btn') : null;
+            if (!btn) return;
+            var btns = bar.querySelectorAll('.rw-btn');
+            for (var x = 0; x < btns.length; x++) btns[x].classList.remove('active');
+            btn.classList.add('active');
+
+            var mode = btn.getAttribute('data-mode');
+            var lbl = btn.getAttribute('data-label') || '';
+            if (labelEl) labelEl.textContent = '当前：' + lbl;
+
+            // Remove old media while keeping glass sheen
+            var oldMedia = overlay.querySelector('img, video');
+            if (oldMedia) {
+              if (oldMedia.tagName === 'VIDEO' && oldMedia.pause) oldMedia.pause();
+              oldMedia.parentNode.removeChild(oldMedia);
+            }
+
+            if (mode === 'base') {
+              overlay.classList.remove('is-active');
+              return;
+            }
+
+            var src = btn.getAttribute('data-src');
+            var fit = btn.getAttribute('data-fit') || 'cover';
+            var bg = btn.getAttribute('data-bg') || '#120E0A';
+            overlay.classList.remove('fit-cover', 'fit-contain');
+            overlay.classList.add('fit-' + fit);
+            overlay.style.background = bg;
+
+            var sheen = overlay.querySelector('.rw-glass-sheen');
+            if (mode === 'image') {
+              var img = document.createElement('img');
+              img.src = src;
+              img.alt = lbl;
+              overlay.insertBefore(img, sheen);
+            } else if (mode === 'video') {
+              var vid = document.createElement('video');
+              vid.src = src;
+              vid.muted = true;
+              vid.loop = true;
+              vid.playsInline = true;
+              vid.setAttribute('playsinline', '');
+              vid.autoplay = true;
+              overlay.insertBefore(vid, sheen);
+              var p = vid.play();
+              if (p && p.catch) p.catch(function () {});
+            }
+            overlay.classList.add('is-active');
+          });
+        })(rwSwitchers[s]);
+      }
+
+      // 5. Auto-play gallery videos when scrolled into view (respect reduced motion)
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var previewVideos = document.querySelectorAll('.auto-preview-video');
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          for (var eIdx = 0; eIdx < entries.length; eIdx++) {
+            var entry = entries[eIdx];
+            var v = entry.target;
+            if (entry.isIntersecting) {
+              var playPromise = v.play();
+              if (playPromise && playPromise.catch) playPromise.catch(function () {});
+            } else {
+              v.pause();
+            }
+          }
+        }, { threshold: 0.25 });
+        for (var pv = 0; pv < previewVideos.length; pv++) io.observe(previewVideos[pv]);
+      }
+
+      // 6. Full-screen Lightbox Modal (supports images & videos)
+      var lightbox = document.getElementById('mediaLightbox');
+      var lbBox = document.getElementById('lbMediaBox');
+      var lbCap = document.getElementById('lbCaption');
+      var lbClose = document.getElementById('lbCloseBtn');
+
+      function closeLightbox() {
+        if (!lightbox || !lbBox) return;
+        var v = lbBox.querySelector('video');
+        if (v && v.pause) v.pause();
+        lbBox.innerHTML = '';
+        lightbox.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      function openLightbox(type, src, caption, poster) {
+        if (!lightbox || !lbBox) return;
+        lbBox.innerHTML = '';
+        if (type === 'video') {
+          var vid = document.createElement('video');
+          vid.src = src;
+          vid.controls = true;
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true;
+          vid.playsInline = true;
+          vid.setAttribute('playsinline', '');
+          if (poster) vid.poster = poster;
+          lbBox.appendChild(vid);
+          var p = vid.play();
+          if (p && p.catch) p.catch(function () {});
+        } else {
+          var img = document.createElement('img');
+          img.src = src;
+          img.alt = caption || '实机预览';
+          lbBox.appendChild(img);
+        }
+        if (lbCap) lbCap.textContent = caption || '';
+        lightbox.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      document.addEventListener('click', function (e) {
+        var trigger = e.target && e.target.closest ? e.target.closest('[data-lightbox-src]') : null;
+        if (!trigger) return;
+        e.preventDefault();
+        openLightbox(
+          trigger.getAttribute('data-lightbox-type') || 'image',
+          trigger.getAttribute('data-lightbox-src'),
+          trigger.getAttribute('data-lightbox-caption') || '',
+          trigger.getAttribute('data-lightbox-poster') || ''
+        );
+      });
+
+      if (lbClose) lbClose.addEventListener('click', closeLightbox);
+      if (lightbox) {
+        lightbox.addEventListener('click', function (e) {
+          if (e.target === lightbox) closeLightbox();
+        });
+      }
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
     } catch (err) {
       // Keep static page completely usable even if any script feature is restricted
     }
